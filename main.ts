@@ -1,8 +1,12 @@
-import fs from "fs";
-const inputName = fs.readdirSync("/input")[0];
-const inputText = fs.readFileSync("/input/" + inputName, "utf8");
-const reversedText = [...inputText].reverse().join("");
-const outputLines = reversedText.split("\n").reverse();
-let outputText = outputLines.join("\n");
-if (outputText && !outputText.endsWith("\n")) outputText += "\n";
-fs.writeFileSync("/output/" + inputName.slice(0, -3) + ".out", outputText);
+import * as fs from "fs";
+
+const files = fs.readdirSync("/input");
+const file = files[0];
+const text = fs.readFileSync("/input/" + file, "utf8");
+const lines = text.split("\n");
+const reversed = lines.map((line) => [...line].reverse().join(""));
+let result = reversed.join("\n");
+if (result && !result.endsWith("\n")) {
+  result += "\n";
+}
+fs.writeFileSync("/output/" + file.slice(0, -3) + ".out", result);
