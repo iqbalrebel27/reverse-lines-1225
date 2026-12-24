@@ -1,4 +1,4 @@
-import fs from "fs";
+import fs from "node:fs";
 let n = fs.readdirSync("/input")[0];
 let r = [...fs.readFileSync("/input/" + n, "utf8")]
   .reverse().join("").split("\n").reverse().join("\n");
