@@ -1,6 +1,8 @@
-import fs from "node:fs";
-let n = fs.readdirSync("/input")[0];
-let r = [...fs.readFileSync("/input/" + n, "utf8")]
-  .reverse().join("").split("\n").reverse().join("\n");
-if (r && !r.endsWith("\n")) r += "\n";
-fs.writeFileSync("/output/" + n.slice(0, -3) + ".out", r);
+import fs from "fs";
+const inputName = fs.readdirSync("/input")[0];
+const inputText = fs.readFileSync("/input/" + inputName, "utf8");
+const reversedText = [...inputText].reverse().join("");
+const outputLines = reversedText.split("\n").reverse();
+let outputText = outputLines.join("\n");
+if (outputText && !outputText.endsWith("\n")) outputText += "\n";
+fs.writeFileSync("/output/" + inputName.slice(0, -3) + ".out", outputText);
